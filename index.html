@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTTN3133 Secure Programming | Group e-Portfolio</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-light: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #f8fafc;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      color: var(--text-light);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero / Home Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--text-light);
+      padding: 4.5rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-meta {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p.scenario {
+      max-width: 800px;
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .member-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .member-card h3 {
+      font-size: 1.05rem;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .member-matric {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .member-role {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .member-contrib {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* General Sections */
+    section {
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 750px;
+    }
+
+    /* Project Overview Banner */
+    .project-overview-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-github:hover {
+      background-color: #334155;
+    }
+
+    /* Labs & Vulnerabilities Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      background-color: #0f172a;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card-reflection {
+      background-color: #f1f5f9;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      border-left: 3px solid var(--accent);
+      margin-top: auto;
+    }
+
+    .card-actions {
+      padding-top: 0.5rem;
+    }
+
+    /* Reflection Section */
+    .bg-white {
+      background-color: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reflection-box {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 2rem;
+      font-size: 1.05rem;
+      color: #1e293b;
+    }
+
+    /* Skills Tags */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-pill {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* Resources List */
+    .resources-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .resources-list li {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="#home" class="logo">TTTN3133 <span>SecureProg</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home / Group & Scenario Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <span class="badge">TTTN3133 Secure Programming • Semester I 2026/2027</span>
+        <h1>[PROJECT / CASE STUDY TITLE PLACEHOLDER]</h1>
+        <p class="hero-meta">
+          <strong>Programme:</strong> [YOUR PROGRAMME, e.g., Bachelor of Computer Science]  | 
+          <strong>Instructor:</strong> [INSTRUCTOR NAME]
+        </p>
+        <p class="scenario">
+          [SCENARIO INTRO PLACEHOLDER: Write 2–3 sentences introducing your chosen enterprise case study, its architecture, and the primary security objectives of your code refactoring and threat modeling assessment.]
+        </p>
+
+        <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #f8fafc;">Group Members & Workload Allocation</h2>
+        <div class="team-grid">
+          <div class="member-card">
+            <h3>[MEMBER 1 NAME]</h3>
+            <span class="member-matric">Matric No: [A123456]</span>
+            <p class="member-role">Role: Security Architect (CLO1)</p>
+            <p class="member-contrib">Contribution: Data Flow Diagrams (DFD), STRIDE Threat Matrix, and Access Control remediation.</p>
+          </div>
+          <div class="member-card">
+            <h3>[MEMBER 2 NAME]</h3>
+            <span class="member-matric">Matric No: [A123457]</span>
+            <p class="member-role">Role: Web & DB Auditor (CLO2/CLO3)</p>
+            <p class="member-contrib">Contribution: SQL Injection prepared statements, XSS output encoding, and CSRF defenses.</p>
+          </div>
+          <div class="member-card">
+            <h3>[MEMBER 3 NAME]</h3>
+            <span class="member-matric">Matric No: [A123458]</span>
+            <p class="member-role">Role: Systems & Ops Engineer (CLO2/CLO3)</p>
+            <p class="member-contrib">Contribution: Centralized error handling, secure audit logging, and safe file upload pipeline.</p>
+          </div>
+          <div class="member-card">
+            <h3>[MEMBER 4 NAME]</h3>
+            <span class="member-matric">Matric No: [A123459]</span>
+            <p class="member-role">Role: API & Crypto Specialist (CLO2/CLO3)</p>
+            <p class="member-contrib">Contribution: Removing hardcoded secrets, cryptographic hardening, JWT validation, and CORS policy.</p>
+          </div>
+          <!-- Optional 5th Member Card (Remove if 4-member group) -->
+          <div class="member-card">
+            <h3>[MEMBER 5 NAME]</h3>
+            <span class="member-matric">Matric No: [A123460]</span>
+            <p class="member-role">Role: SAST & Quality Lead (CLO2)</p>
+            <p class="member-contrib">Contribution: Automated SAST scanning, false-positive filtering, and final audit documentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Labs / Vulnerability Remediation Section (6 Flaws) -->
+    <section id="labs">
+      <div class="container">
+        <div class="section-header">
+          <h2>Vulnerability Remediation & Security Labs</h2>
+          <p>Live exploit demonstrations, root-cause justifications, and refactored secure code implementations covering the 6 assigned system flaws.</p>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Case 1 -->
+          <article class="card">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 1 Video Demo" allowfullscreen></iframe>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Flaw 1 • [Topic / C3 Access Control]</span>
+              <h3>Case 1: [Vulnerability Name Placeholder]</h3>
+              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <div class="card-reflection">
+                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 1.]
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="card">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 2 Video Demo" allowfullscreen></iframe>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Flaw 2 • [Topic / C4 SQL Injection]</span>
+              <h3>Case 2: [Vulnerability Name Placeholder]</h3>
+              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <div class="card-reflection">
+                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 2.]
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="card">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 3 Video Demo" allowfullscreen></iframe>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Flaw 3 • [Topic / C5 XSS & Session]</span>
+              <h3>Case 3: [Vulnerability Name Placeholder]</h3>
+              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <div class="card-reflection">
+                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 3.]
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 4 -->
+          <article class="card">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 4 Video Demo" allowfullscreen></iframe>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Flaw 4 • [Topic / C8 Secure File Handling]</span>
+              <h3>Case 4: [Vulnerability Name Placeholder]</h3>
+              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <div class="card-reflection">
+                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 4.]
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 5 -->
+          <article class="card">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 5 Video Demo" allowfullscreen></iframe>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Flaw 5 • [Topic / C7 Error Handling & C9 Crypto]</span>
+              <h3>Case 5: [Vulnerability Name Placeholder]</h3>
+              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <div class="card-reflection">
+                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 5.]
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 6 -->
+          <article class="card">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 6 Video Demo" allowfullscreen></iframe>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Flaw 6 • [Topic / C6 CSRF & C10 API Security]</span>
+              <h3>Case 6: [Vulnerability Name Placeholder]</h3>
+              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <div class="card-reflection">
+                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 6.]
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="bg-white">
+      <div class="container">
+        <div class="section-header">
+          <h2>Capstone Secure Engineering Project</h2>
+          <p>Full system architecture, threat modeling artifacts, SAST audit reports, and refactored production codebase.</p>
+        </div>
+
+        <div class="project-overview-box">
+          <div class="project-title-row">
+            <div>
+              <span class="card-tag">Main Group Deliverable</span>
+              <h3 style="font-size: 1.5rem; margin-top: 0.25rem;">[PROJECT NAME PLACEHOLDER]</h3>
+            </div>
+            <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
+          </div>
+          <p><strong>Problem Statement:</strong> [1–2 sentences summarizing the critical security risks present in the legacy application and the necessity for defense-in-depth hardening.]</p>
+          <div class="video-wrapper" style="border-radius: 8px; overflow: hidden; margin-top: 0.5rem;">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Full Project Presentation & Demo" allowfullscreen></iframe>
+          </div>
+          <div class="card-reflection">
+            <strong>Project Summary & Outcome:</strong> [2–3 sentences summarizing the completed threat model (DFD & STRIDE), SAST verification results, and overall security posture improvement.]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflection Section -->
+    <section id="reflection">
+      <div class="container">
+        <div class="section-header">
+          <h2>Reflection & Learning Journey</h2>
+          <p>Key takeaways from applying secure coding principles across the software development lifecycle.</p>
+        </div>
+        <div class="reflection-box">
+          <p>
+            [REFLECTION PLACEHOLDER: Write 3–4 sentences describing your team's learning journey in completing this Secure Programming project—such as shifting from reactive patching to proactive threat modeling, validating fixes with SAST tools, and collaborating across security roles.]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Tech Stack Section -->
+    <section id="skills" class="bg-white">
+      <div class="container">
+        <div class="section-header">
+          <h2>Skills & Security Tech Stack</h2>
+          <p>Tools, frameworks, and defensive programming practices utilized throughout the project.</p>
+        </div>
+        <div class="skills-container">
+          <span class="skill-pill">STRIDE Threat Modeling</span>
+          <span class="skill-pill">OWASP Top 10 Mitigation</span>
+          <span class="skill-pill">Parameterized Queries / SQLi Defense</span>
+          <span class="skill-pill">Context-Aware Output Encoding</span>
+          <span class="skill-pill">RBAC & Complete Mediation</span>
+          <span class="skill-pill">Cryptographic Hardening (bcrypt / JWT)</span>
+          <span class="skill-pill">Static Application Security Testing (SAST)</span>
+          <span class="skill-pill">[Add Your Language/Framework, e.g., Node.js / Java / Python]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources & Acknowledgements Section -->
+    <section id="resources">
+      <div class="container">
+        <div class="section-header">
+          <h2>Resources & Acknowledgements</h2>
+          <p>Standards, security frameworks, libraries, and tools referenced in this work.</p>
+        </div>
+        <ul class="resources-list">
+          <li><strong>Security Frameworks:</strong> OWASP Top 10 Web Application Security Risks, OWASP ASVS, and Seven Pernicious Kingdoms Taxonomy.</li>
+          <li><strong>Analysis & Testing Tools:</strong> [e.g., SonarQube / Semgrep SAST Scanner, OWASP ZAP, Postman / Burp Suite].</li>
+          <li><strong>Libraries & APIs:</strong> [List your specific libraries, e.g., Helmet.js, DOMPurify, Spring Security, bcrypt].</li>
+          <li><strong>AI Assistance Acknowledgement:</strong> AI tools were utilized to assist in structuring the responsive HTML/CSS layout of this e-Portfolio and validating code refactoring patterns.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>[YOUR NAME / GROUP NAME]</strong> • Matric No: <strong>[YOUR MATRIC NO]</strong></p>
+      <p style="margin-top: 0.4rem;">TTTN3133 Secure Programming © 2026. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
