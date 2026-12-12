@@ -404,39 +404,28 @@
         <h2 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #f8fafc;">Group Members & Workload Allocation</h2>
         <div class="team-grid">
           <div class="member-card">
-            <h3>[MEMBER 1 NAME]</h3>
-            <span class="member-matric">Matric No: [A123456]</span>
-            <p class="member-role">Role: Security Architect (CLO1)</p>
-            <p class="member-contrib">Contribution: Data Flow Diagrams (DFD), STRIDE Threat Matrix, and Access Control remediation.</p>
+            <h3>NUR ALIYA NAJWA BINTI SUKRI</h3>
+            <span class="member-matric">Matric No: A212086</span>
+            <p class="member-contrib">Contribution: Cryptographic hardening with salted bcrypt & CSPRNG OTP (Flaw 3), and atomic transaction locking (BEGIN IMMEDIATE) for balance race conditions (Flaw 6).</p>
           </div>
           <div class="member-card">
-            <h3>[MEMBER 2 NAME]</h3>
-            <span class="member-matric">Matric No: [A123457]</span>
-            <p class="member-role">Role: Web & DB Auditor (CLO2/CLO3)</p>
-            <p class="member-contrib">Contribution: SQL Injection prepared statements, XSS output encoding, and CSRF defenses.</p>
+            <h3>NUR DHIYA SEFFIYA BINTI EKMAL REEZAL</h3>
+            <span class="member-matric">Matric No: A212109</span>
+            <p class="member-contrib">Contribution: Anti-CSRF token validation and SameSite=Strict cookie hardening (Flaw 2), plus PostgreSQL parameterized queries for SQL Injection defense (Flaw 4)..</p>
           </div>
           <div class="member-card">
-            <h3>[MEMBER 3 NAME]</h3>
-            <span class="member-matric">Matric No: [A123458]</span>
+            <h3>NUR IMAN DARWISY BINTI FAUZI</h3>
+            <span class="member-matric">Matric No: A212291</span>
             <p class="member-role">Role: Systems & Ops Engineer (CLO2/CLO3)</p>
-            <p class="member-contrib">Contribution: Centralized error handling, secure audit logging, and safe file upload pipeline.</p>
+            <p class="member-contrib">System architecture & Data Flow Diagrams (DFD), Trust Boundaries, STRIDE threat modeling matrix, and Parameter Tampering / IDOR remediation (Flaw 1).</p>
           </div>
           <div class="member-card">
-            <h3>[MEMBER 4 NAME]</h3>
-            <span class="member-matric">Matric No: [A123459]</span>
+            <h3>ALIFYA FAZILATUN NISA</h3>
+            <span class="member-matric">Matric No: A222944</span>
             <p class="member-role">Role: API & Crypto Specialist (CLO2/CLO3)</p>
-            <p class="member-contrib">Contribution: Removing hardcoded secrets, cryptographic hardening, JWT validation, and CORS policy.</p>
+            <p class="member-contrib">Contribution: Strict JWT algorithm pinning (HS256), server-side role resolution, exact-match CORS allowlist policy (Flaw 5), and automated SAST testing & audit documentation.</p>
           </div>
-          <!-- Optional 5th Member Card (Remove if 4-member group) -->
-          <div class="member-card">
-            <h3>[MEMBER 5 NAME]</h3>
-            <span class="member-matric">Matric No: [A123460]</span>
-            <p class="member-role">Role: SAST & Quality Lead (CLO2)</p>
-            <p class="member-contrib">Contribution: Automated SAST scanning, false-positive filtering, and final audit documentation.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- Labs / Vulnerability Remediation Section (6 Flaws) -->
     <section id="labs">
@@ -453,11 +442,10 @@
               <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 1 Video Demo" allowfullscreen></iframe>
             </div>
             <div class="card-body">
-              <span class="card-tag">Flaw 1 • [Topic / C3 Access Control]</span>
-              <h3>Case 1: [Vulnerability Name Placeholder]</h3>
-              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <h3>Flaw 1: Parameter Tampering / IDOR (BOLA)</h3>
+              <p class="card-desc">to mitigate it.]</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 1.]
+                <strong>Reflection:</strong> Identifying and exploiting this flaw showed us that valid authentication alone does not guarantee authorization an authenticated user can easily manipulate predictable IDs if object-level checks are missing. Implementing Complete Mediation reinforced the principle of verifying resource ownership on every single request rather than trusting client-side payloads.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
@@ -468,14 +456,13 @@
           <!-- Case 2 -->
           <article class="card">
             <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 2 Video Demo" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/tdgpE7iOjHQ" title="Flaw 2 Video Demo" allowfullscreen></iframe>
             </div>
             <div class="card-body">
-              <span class="card-tag">Flaw 2 • [Topic / C4 SQL Injection]</span>
-              <h3>Case 2: [Vulnerability Name Placeholder]</h3>
-              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <h3>Flaw 2: Cross-Site Request Forgery (CSRF)</h3>
+              <p class="card-desc">The password update endpoint (POST /account/security/update-password) relied solely on session cookies without verifying request origin or intent, exposing users to unauthorized cross-site password resets. We mitigated this by generating cryptographically random per-session anti-CSRF tokens, validating them server-side on submission, and enforcing SameSite=Strict cookie flags. mitigate it.]</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 2.]
+                <strong>Reflection:</strong>Testing this vulnerability highlighted how browsers automatically attach session cookies to cross-origin requests, making state-changing endpoints vulnerable when intent is not verified. Adding synchronizer CSRF tokens alongside SameSite=Strict cookies taught us how layered defenses block forged requests without disrupting legitimate user workflows.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
@@ -486,14 +473,13 @@
           <!-- Case 3 -->
           <article class="card">
             <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 3 Video Demo" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/yUpHQPlXWWY" title="Flaw 3 Video Demo" allowfullscreen></iframe>
             </div>
             <div class="card-body">
-              <span class="card-tag">Flaw 3 • [Topic / C5 XSS & Session]</span>
-              <h3>Case 3: [Vulnerability Name Placeholder]</h3>
-              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <h3>Flaw 3: Insecure Password Storage & Weak PRNG</h3>
+              <p class="card-desc">User passwords were hashed using unsalted MD5 and leaked in registration responses, while 6-digit transaction OTPs were generated using predictable Math.random(). We refactored the authentication service to use adaptive bcrypt (cost factor 12) with unique 128-bit salts, removed hash exposure from API responses, and switched OTP generation to OS-entropy crypto.randomInt().</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 3.]
+                <strong>Reflection:</strong>Demonstrating how fast unsalted MD5 hashes crack via rainbow tables and how predictable Math.random() outputs are made cryptographic weaknesses tangible. Migrating to salted bcrypt and a CSPRNG showed us why deliberately slow, salted hashing and kernel-level randomness are essential for protecting credentials and one-time codes.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
@@ -504,14 +490,13 @@
           <!-- Case 4 -->
           <article class="card">
             <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 4 Video Demo" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/v6cQsVOKK5g" title="Flaw 4 Video Demo" allowfullscreen></iframe>
             </div>
             <div class="card-body">
-              <span class="card-tag">Flaw 4 • [Topic / C8 Secure File Handling]</span>
-              <h3>Case 4: [Vulnerability Name Placeholder]</h3>
-              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <h3>Flaw 4: Dynamic SQL Injection in Ledger Search</h3>
+              <p class="card-desc">The transaction ledger search endpoint (GET /api/v2/ledger/search) concatenated user-supplied search keywords directly into raw SQL queries, allowing attackers to manipulate query logic and extract unauthorized records. We mitigated this by replacing string concatenation with PostgreSQL parameterized queries ($1), validating input types, and returning generic error responses.</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 4.]
+                <strong>Reflection:</strong>Analyzing dynamic query construction demonstrated how mixing user data with SQL syntax lets untrusted input alter database execution paths. Refactoring to parameterized queries reinforced the importance of strictly separating code from data so special characters are always treated as literal search values.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
@@ -522,14 +507,13 @@
           <!-- Case 5 -->
           <article class="card">
             <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 5 Video Demo" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/7D0mLS7I5-w]" title="Flaw 5 Video Demo" allowfullscreen></iframe>
             </div>
             <div class="card-body">
-              <span class="card-tag">Flaw 5 • [Topic / C7 Error Handling & C9 Crypto]</span>
-              <h3>Case 5: [Vulnerability Name Placeholder]</h3>
-              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <h3>Flaw 5: Broken JWT Verification & Permissive CORS</h3>
+              <p class="card-desc">The API Gateway accepted unsigned JWTs (alg: "none"), trusted client-claimed roles, and reflected arbitrary Origin headers with credentials enabled—enabling admin privilege escalation and cross-origin data theft. We fixed this by pinning HS256 verification with strict issuer/audience checks, resolving user roles server-side, and enforcing an exact-match CORS origin allowlist.</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 5.]
+                <strong>Reflection:</strong> Exploiting both flaws together showed how trusting token headers or reflecting wildcard origins can completely bypass gateway access controls. Hardening JWT validation and restricting CORS origins—verified through live exploits and custom Semgrep SAST rules—taught us never to let client-controlled headers dictate security policies.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
@@ -540,14 +524,13 @@
           <!-- Case 6 -->
           <article class="card">
             <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Flaw 6 Video Demo" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/jFriit0RbSc" title="Flaw 6 Video Demo" allowfullscreen></iframe>
             </div>
             <div class="card-body">
-              <span class="card-tag">Flaw 6 • [Topic / C6 CSRF & C10 API Security]</span>
-              <h3>Case 6: [Vulnerability Name Placeholder]</h3>
-              <p class="card-desc">[Short description of the vulnerability root cause and how your team refactored the code to mitigate it.]</p>
+              <h3>Flaw 6: Balance Race Condition (TOCTOU Double-Spend)</h3>
+              <p class="card-desc">The P2P transfer handler performed non-atomic balance checks and updates without database locking, allowing concurrent requests to exploit a TOCTOU window and double-spend funds into negative balances. We remediated this by serializing transfers inside atomic BEGIN IMMEDIATE transactions with mutex locking and enforcing a database-level CHECK (balance >= 0) constraint.</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> [2–3 sentences reflecting on what you learned while identifying, exploiting, and fixing Flaw 6.]
+                <strong>Reflection:</strong>Firing five parallel requests to drain a single balance into negative figures revealed how subtle timing gaps can break financial invariants under concurrency. Combining atomic database transactions with schema-level constraints taught us why financial operations require strict serialization and defense-in-depth at the database layer.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
