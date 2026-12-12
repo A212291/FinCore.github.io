@@ -439,7 +439,7 @@
               <h3>Case 1: Parameter Tampering / IDOR (BOLA)</h3>
               <p class="card-desc">The /api/v2/transfer endpoint blindly trusted the client-supplied sender_acc parameter without verifying account ownership, allowing authenticated attackers to debit victim wallets. We remediated this by extracting caller identity directly from the verified JWT (req.user.id), enforcing server-side Complete Mediation (owner_id === userId), and applying strict allowlist input validation.</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> Identifying and exploiting this flaw showed us that valid authentication alone does not guarantee authorization—an authenticated user can easily manipulate predictable IDs if object-level checks are missing. Implementing Complete Mediation reinforced the principle of verifying resource ownership on every single request rather than trusting client-side payloads.
+                <strong>Reflection:</strong> Identifying and exploiting this flaw showed us that valid authentication alone does not guarantee authorization an authenticated user can easily manipulate predictable IDs if object-level checks are missing. Implementing Complete Mediation reinforced the principle of verifying resource ownership on every single request rather than trusting client-side payloads.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
@@ -509,9 +509,9 @@
             <div class="card-body">
               <span class="card-tag">FLAW 5 • C10 API SECURITY (JWT & CORS)</span>
               <h3>Case 5: Broken JWT Verification & Permissive CORS</h3>
-              <p class="card-desc">The API Gateway accepted unsigned JWTs (alg: "none"), trusted client-claimed roles, and reflected arbitrary Origin headers with credentials enabled—enabling admin privilege escalation and cross-origin data theft. We fixed this by pinning HS256 verification with strict issuer/audience checks, resolving user roles server-side, and enforcing an exact-match CORS origin allowlist.</p>
+              <p class="card-desc">The API Gateway accepted unsigned JWTs (alg: "none"), trusted client-claimed roles, and reflected arbitrary Origin headers with credentials enabled enabling admin privilege escalation and cross-origin data theft. We fixed this by pinning HS256 verification with strict issuer/audience checks, resolving user roles server-side, and enforcing an exact-match CORS origin allowlist.</p>
               <div class="card-reflection">
-                <strong>Reflection:</strong> Exploiting both flaws together showed how trusting token headers or reflecting wildcard origins can completely bypass gateway access controls. Hardening JWT validation and restricting CORS origins—verified through live exploits and custom Semgrep SAST rules—taught us never to let client-controlled headers dictate security policies.
+                <strong>Reflection:</strong> Exploiting both flaws together showed how trusting token headers or reflecting wildcard origins can completely bypass gateway access controls. Hardening JWT validation and restricting CORS origins verified through live exploits and custom Semgrep SAST rules taught us never to let client-controlled headers dictate security policies.
               </div>
               <div class="card-actions">
                 <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
@@ -557,9 +557,6 @@
             <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener" class="btn-github">View on GitHub</a>
           </div>
           <p><strong>Problem Statement:</strong> The baseline FinCore microservices architecture exposed user funds, session tokens, and credentials across six critical flaws—including broken object-level authorization, CSRF, unsalted MD5 hashing, dynamic SQL queries, unsigned JWTs with permissive CORS, and TOCTOU balance race conditions.</p>
-          <div class="video-wrapper" style="border-radius: 8px; overflow: hidden; margin-top: 0.5rem;">
-            <iframe src="https://www.youtube.com/embed/l9VrG1dlRP0" title="Full Project Presentation & Demo" allowfullscreen></iframe>
-          </div>
           <div class="card-reflection">
             <strong>Project Summary & Outcome:</strong> Using Level-1 Data Flow Diagrams and STRIDE threat modeling across three trust boundaries, our team refactored all vulnerable endpoints with defense-in-depth controls and verified zero remaining vulnerabilities through live exploit testing and Semgrep/njsscan SAST audits.
           </div>
@@ -576,7 +573,7 @@
         </div>
         <div class="reflection-box">
           <p>
-            Completing the FinCore security hardening project shifted our mindset from reactive bug patching to proactive, architecture-first threat modeling. Mapping attack surfaces through Data Flow Diagrams and STRIDE before writing code helped us pinpoint exact trust boundary failures, while building working exploits proved why defense-in-depth—combining server-side mediation, parameterized queries, strong cryptography, and atomic transactions—is indispensable in financial systems.
+            Completing the FinCore security hardening project shifted our mindset from reactive bug patching to proactive, architecture-first threat modeling. Mapping attack surfaces through Data Flow Diagrams and STRIDE before writing code helped us pinpoint exact trust boundary failures, while building working exploits proved why defense-in-depth combining server-side mediation, parameterized queries, strong cryptography, and atomic transactions—is indispensable in financial systems.
           </p>
         </div>
       </div>
